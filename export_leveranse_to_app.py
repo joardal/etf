@@ -88,6 +88,7 @@ def export_data():
         h52w_high = clean_val(tech.get("h52w_high"))
         h52w_low = clean_val(tech.get("h52w_low"))
         last_price = clean_val(tech.get("last_price"))
+        oppdateringsdato = clean_val(tech.get("last_date")) or TODAY
 
         ret_12m = pick_first(row.get("Egen_Avkastning_12M_%"), row.get("MS_Avkastning_12M_%"))
         beta_3y = pick_first(row.get("Egen_Beta_3Y"), row.get("Egen_Beta"), row.get("MS_Beta_3Y"))
@@ -106,9 +107,9 @@ def export_data():
             "Datastatus_Prioritet_1": "Komplett" if ret_12m is not None else "Mangler data",
             "Datastatus_Prioritet_2": "Komplett" if beta_3y is not None else "Mangler benchmark",
             "Kategori_Morningstar": kategori,
-            "Oppdateringsdato": TODAY,
-            "Oppdateringsdato_Avkastning": TODAY,
-            "Oppdateringsdato_Risiko": TODAY,
+            "Oppdateringsdato": oppdateringsdato,
+            "Oppdateringsdato_Avkastning": oppdateringsdato,
+            "Oppdateringsdato_Risiko": oppdateringsdato,
             "Valuta_Avkastning": pick_first(row.get("Egen_Valuta"), row.get("MS_Valuta_Avkastning"), "EUR"),
             "Valuta_Risiko": pick_first(row.get("Egen_Valuta"), row.get("MS_Valuta_Avkastning"), "EUR"),
             "Valuta_AUM": pick_first(row.get("MS_Valuta_Avkastning"), row.get("Egen_Valuta"), "EUR"),

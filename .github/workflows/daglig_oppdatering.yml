@@ -5,12 +5,6 @@ on:
     # Kjører hver ukedag etter forrige handelsdags europeiske sluttkurser er tilgjengelige.
     - cron: '0 6 * * 1-5'
   workflow_dispatch:
-    inputs:
-      fetch_prices:
-        description: 'Kjør også eksisterende fullunivers-beregning (modellfond oppdateres alltid)'
-        required: false
-        type: boolean
-        default: false
 
 permissions:
   contents: write
@@ -39,12 +33,9 @@ jobs:
 
       - name: Kjør oppdateringspipeline
         run: |
-          python app/build_model_portfolios.py --refresh-prices
-          if [ "${{ github.event.inputs.fetch_prices }}" = "true" ]; then
-            python oppdater_data.py --fetch-prices
-          else
-            python oppdater_data.py
-          fi
+          # Henter ferske kurser for hele fondsuniverset, bygger beregningene,
+          # oppdaterer appdata/kursfiler og bygger modellporteføljene på nytt.
+          python oppdater_data.py --fetch-prices
           python app/test_model_portfolios.py
 
       - name: Commit og push endringer til GitHub
